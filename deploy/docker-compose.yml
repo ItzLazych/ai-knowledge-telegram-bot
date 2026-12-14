@@ -1,0 +1,12 @@
+services:
+  ai-rag-bot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: ai-rag-bot
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    volumes:
+      - ../storage:/app/storage
+      - ../knowledge:/app/knowledge
